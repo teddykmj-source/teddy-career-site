@@ -19,6 +19,12 @@ describe('Highlights 벤토', () => {
     expect(src.indexOf('bento-card')).toBeLessThan(src.indexOf('bento-chip'));
   });
 
+  it('카드1 사진은 실제 표시 폭에 맞는 sizes를 따로 받는다', () => {
+    // 640–1199px 전폭, 1200px 이상 2:1 사진을 약 290px 높이 칸에 cover로 넣어 약 630px 폭이 필요하다(2026-12-22 실측).
+    expect(src).toContain("(min-width: 1200px) 640px, 100vw");
+    expect(src).toContain('(min-width: 1200px) 40vw, (min-width: 640px) 50vw, 100vw');
+  });
+
   it('global.css 에 6열 벤토 규칙이 있고 옛 규칙이 없다', () => {
     expect(g).toMatch(/\.bento\{[^}]*display:grid/);
     expect(g).toMatch(/repeat\(6,\s*1fr\)/);
