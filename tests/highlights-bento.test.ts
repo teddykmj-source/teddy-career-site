@@ -1,0 +1,39 @@
+// 전문 영역(Highlights)이 6열 벤토 하나로 합쳐졌는지와 옛 규칙 제거, 다른 섹션 규칙 보존을 검증한다.
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf-8');
+const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+
+const src = read('../src/components/Highlights.astro');
+const g = stripComments(read('../src/styles/global.css'));
+const m = stripComments(read('../src/styles/motion.css'));
+
+describe('Highlights 벤토', () => {
+  it('컴포넌트가 컨테이너 하나에 카드와 칩을 담는다', () => {
+    expect(src).toContain('class="bento"');
+    expect(src).toContain('bento-card');
+    expect(src).toContain('bento-chip');
+    expect(src).not.toMatch(/\b(cards-3|areas-3)\b/);
+    expect(src.indexOf('bento-card')).toBeLessThan(src.indexOf('bento-chip'));
+  });
+
+  it('global.css 에 6열 벤토 규칙이 있고 옛 규칙이 없다', () => {
+    expect(g).toMatch(/\.bento\{[^}]*display:grid/);
+    expect(g).toMatch(/repeat\(6,\s*1fr\)/);
+    expect(g).not.toMatch(/\.(cards|areas)(-3)?[\s{>.:,]/);
+  });
+
+  it('logs·steps 높이 규칙이 남아 있다', () => {
+    expect(g).toMatch(/\.logs>\.rv/);
+    expect(g).toMatch(/\.steps>\.rv/);
+  });
+
+  it('hover 규칙이 벤토로 옮겨졌고 reduced-motion 가드보다 앞에 있다', () => {
+    expect(m).not.toMatch(/\.(cards|areas) \.shell/);
+    expect(m).toMatch(/\.bento-card \.shell:hover/);
+    expect(m).toMatch(/\.bento-chip \.shell:hover/);
+    expect(m.indexOf('.bento-card')).toBeLessThan(m.lastIndexOf('prefers-reduced-motion'));
+  });
+});

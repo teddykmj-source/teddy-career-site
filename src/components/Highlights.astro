@@ -1,5 +1,5 @@
 ---
-// 전문 영역: 대표 3건(highlights, 사진 포함) + 보조 6건(skills 칩)
+// 전문 영역: 대표 3건 + 보조 6건을 6열 벤토 하나에 크기를 섞어 배치
 import type { SiteContent } from '../data';
 import { Picture } from 'astro:assets';
 import sep from '../assets/teddy-sep.jpg';
@@ -17,21 +17,18 @@ const photos = [sep, audit, priorart];
       <p class="body">{content.about}</p>
     </div>
 
-    <div class="cards cards-3">
+    <div class="bento">
       {content.highlights.map((h, i) => (
-        <div class="rv"><div class="shell"><div class="core core-pad"><article class="card-in">
+        <div class="rv bento-card"><div class="shell"><div class="core core-pad"><article class="card-in">
           <figure class="card-fig">
-            <Picture src={photos[i % photos.length]} formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(min-width: 860px) 30vw, 100vw" alt="" loading="lazy" />
+            <Picture src={photos[i % photos.length]} formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(min-width: 980px) 40vw, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy" />
           </figure>
           <h3 class="h3">{h.title}</h3>
           <p class="body">{h.description}</p>
         </article></div></div></div>
       ))}
-    </div>
-
-    <div class="areas areas-3">
       {content.skills.map((s) => (
-        <div class="rv"><div class="shell"><div class="core core-pad">
+        <div class="rv bento-chip"><div class="shell"><div class="core core-pad">
           <h3 class="h3 h3-sm">{s}</h3>
         </div></div></div>
       ))}
