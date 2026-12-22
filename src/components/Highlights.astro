@@ -21,7 +21,7 @@ const photos = [sep, audit, priorart];
       {content.highlights.map((h, i) => (
         <div class="rv bento-card"><div class="shell"><div class="core core-pad"><article class="card-in">
           <figure class="card-fig">
-            <Picture src={photos[i % photos.length]} formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(min-width: 980px) 40vw, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy" />
+            <Picture src={photos[i % photos.length]} formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(min-width: 1200px) 40vw, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy" />
           </figure>
           <h3 class="h3">{h.title}</h3>
           <p class="body">{h.description}</p>

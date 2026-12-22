@@ -25,6 +25,11 @@ describe('Highlights 벤토', () => {
     expect(g).not.toMatch(/\.(cards|areas)(-3)?[\s{>.:,]/);
   });
 
+  it('칩 6열은 한국어 최장 단어(표준특허(SEP))가 쪼개지지 않는 1200px부터 시작한다', () => {
+    expect(g).toMatch(/@media \(min-width:1200px\)\{\s*\.bento-card:nth-child\(1\)/);
+    expect(g).not.toMatch(/@media \(min-width:(980|1100)px\)\{\s*\.bento-card/);
+  });
+
   it('logs·steps 높이 규칙이 남아 있다', () => {
     expect(g).toMatch(/\.logs>\.rv/);
     expect(g).toMatch(/\.steps>\.rv/);

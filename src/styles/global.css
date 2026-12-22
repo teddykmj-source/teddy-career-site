@@ -211,7 +211,7 @@ ul{padding:0;list-style:none}
 .stat-l{margin-top:14px;font-size:.92rem;color:var(--muted)}
 
 /* ── 전문 영역 ── */
-/* 6열 벤토 하나에 대표 카드 3장과 영역 칩 6개를 섞는다. 640px 미만 1열, 640–979px 카드1 전폭·카드2·3 반폭·칩 3열, 980px 이상 카드1 세로 큰 칸·카드2·3 가로형·칩 6열 */
+/* 6열 벤토 하나에 대표 카드 3장과 영역 칩 6개를 섞는다. 640px 미만 1열, 640–1199px 카드1 전폭·카드2·3 반폭·칩 3열, 1200px 이상 카드1 세로 큰 칸·카드2·3 가로형·칩 6열 */
 .bento{display:grid;grid-template-columns:1fr;gap:clamp(18px,2.2vw,26px)}
 .bento>.rv,.bento .shell{height:100%}
 .bento-chip .core-pad{padding:clamp(20px,2.2vw,28px)}
@@ -221,7 +221,7 @@ ul{padding:0;list-style:none}
   .bento-card:nth-child(1){grid-column:span 6}
   .bento-chip{grid-column:span 2}
 }
-@media (min-width:980px){
+@media (min-width:1200px){
   .bento-card:nth-child(1){grid-column:span 3;grid-row:span 2}
   .bento-card:nth-child(1) .card-fig{flex:1;aspect-ratio:auto;min-height:220px}
   .bento-card:nth-child(n+2) .card-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px 20px}
